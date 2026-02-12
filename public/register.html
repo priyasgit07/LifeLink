@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLink - Citizen Registration</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>
+      <svg class="icon-title" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+      LifeLink Registration
+    </h1>
+    <p class="subtitle">Voluntary Emergency Medical Information System</p>
+    
+    <div class="privacy-note">
+      <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <strong>Your Privacy Matters:</strong> Your data is consent-based and only accessible by authorized emergency responders during emergencies.
+    </div>
+
+    <form id="registrationForm">
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age *</label>
+        <input type="number" id="age" min="1" max="120" placeholder="Enter your age" required>
+      </div>
+
+      <div class="form-group">
+        <label for="bloodGroup">Blood Group *</label>
+        <select id="bloodGroup" required>
+          <option value="">Select Blood Group</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="medicalConditions">Medical Conditions / Allergies *</label>
+        <textarea id="medicalConditions" placeholder="e.g., Diabetes, Penicillin allergy, Asthma" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="emergencyContact">Emergency Contact Number *</label>
+        <input type="tel" id="emergencyContact" placeholder="+91-XXXXXXXXXX" required>
+      </div>
+
+      <button type="submit">Register Now</button>
+    </form>
+
+    <div id="result" class="result">
+      <h3 style="color: var(--secondary); margin-bottom: 16px;">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        Registration Successful!
+      </h3>
+      <p style="color: var(--gray-700); margin-bottom: 20px;">Your emergency medical profile has been created.</p>
+      
+      <div class="user-id" id="userId"></div>
+      
+      <div class="qr-code">
+        <p style="font-weight: 600; color: var(--gray-900); margin-bottom: 12px;">Your QR Code (Backup Identification):</p>
+        <img id="qrCodeImage" src="" alt="QR Code">
+      </div>
+      
+      <div class="alert alert-warning">
+        <svg class="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <strong>Important:</strong> Save your User ID and QR code. They can be used by emergency responders to access your medical information.
+      </div>
+
+      <a href="update.html" style="display: inline-block; margin-top: 16px; padding: 12px 24px; background: var(--secondary); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.2s;">Update Medical Records →</a>
+    </div>
+
+    <a href="index.html" class="nav-link">← Back to Home</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const data = {
+        fullName: document.getElementById('fullName').value,
+        age: document.getElementById('age').value,
+        bloodGroup: document.getElementById('bloodGroup').value,
+        medicalConditions: document.getElementById('medicalConditions').value,
+        emergencyContact: document.getElementById('emergencyContact').value
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result_data = await response.json();
+
+        if (result_data.success) {
+          document.getElementById('userId').textContent = `User ID: ${result_data.userId}`;
+          document.getElementById('qrCodeImage').src = result_data.qrCode;
+          result.classList.add('show');
+          form.style.display = 'none';
+        }
+      } catch (error) {
+        alert('Registration failed. Please ensure the server is running.');
+      }
+    });
+  </script>
+</body>
+</html>

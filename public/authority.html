@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLink - Authority Access</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Authority Badge -->
+    <div style="text-align: center;">
+      <span class="authority-badge">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Authorized Personnel Only
+      </span>
+    </div>
+    
+    <h1>
+      <svg class="icon-title" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      Authority Emergency Access
+    </h1>
+    <p class="subtitle">Secure portal for authorized emergency responders</p>
+
+    <!-- Login Section -->
+    <div id="loginSection">
+      <div class="alert alert-warning">
+        <svg class="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <strong>Restricted Access:</strong> This portal is only for authorized government emergency responders.
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Authority Username</label>
+          <input type="text" id="username" placeholder="Enter your authority username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit">Secure Login</button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Demo Credentials:</strong>
+        Username: authority1 | Password: emergency123<br>
+        Username: authority2 | Password: emergency456
+      </div>
+    </div>
+
+    <!-- Emergency Access Section -->
+    <div id="emergencySection" style="display: none;">
+      <div class="alert alert-success">
+        <svg class="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <strong>Logged in as:</strong> <span id="authorityName"></span>
+      </div>
+
+      <h3>
+        <svg class="icon-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        Emergency Medical Access
+      </h3>
+      <p style="margin-bottom: 24px; color: var(--gray-600); font-size: 15px;">Enter User ID to retrieve emergency medical information</p>
+
+      <form id="accessForm">
+        <div class="form-group">
+          <label for="userId">
+            <svg class="icon-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            User ID (Simulates Biometric Match)
+          </label>
+          <input type="text" id="userId" placeholder="e.g., LL1000" required>
+          <small>In production: This would be automatic via fingerprint/face recognition</small>
+        </div>
+
+        <button type="submit">Access Emergency Data</button>
+      </form>
+
+      <div id="medicalData" class="result">
+        <div class="privacy-note">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <strong>Emergency-Only Access:</strong> Full personal details are protected. Only life-saving data shown.
+        </div>
+
+        <!-- Time-Limited Access Timer (Privacy Safeguard) -->
+        <div id="accessTimer" style="display: none; background: var(--warning-bg); padding: 14px 18px; border-radius: 10px; margin: 16px 0; text-align: center; font-weight: 600; color: var(--warning-text); border: 2px solid #fbbf24;">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Emergency access expires in <span id="countdown">05:00</span>
+          <div style="font-size: 12px; font-weight: 400; margin-top: 4px; opacity: 0.8;">Time-limited for privacy protection</div>
+        </div>
+
+        <div class="emergency-data" id="emergencyDataContent">
+          <div class="data-row">
+            <span class="data-label">
+              <svg class="icon-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              Blood Group:
+            </span>
+            <span id="bloodGroup"></span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">
+              <svg class="icon-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              Medical Conditions:
+            </span>
+            <span id="medicalConditions"></span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">
+              <svg class="icon-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Emergency Contact:
+            </span>
+            <span id="emergencyContact"></span>
+          </div>
+          <div class="data-row">
+            <span class="data-label">
+              <svg class="icon-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              Previous Treatments:
+            </span>
+            <div id="treatments"></div>
+          </div>
+        </div>
+
+        <div class="alert alert-success" id="alertStatus" style="margin-top: 20px;">
+          <strong id="alertMessage"></strong><br>
+          <span id="location"></span>
+        </div>
+      </div>
+
+      <button onclick="logout()" style="margin-top: 24px; background: var(--accent);">Logout</button>
+    </div>
+
+    <a href="index.html" class="nav-link">← Back to Home</a>
+  </div>
+
+  <script>
+    let authorityToken = null;
+    let sessionTimer = null;
+    let timeRemaining = 300;
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const response = await fetch('http://localhost:3000/api/authority/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          authorityToken = data.token;
+          document.getElementById('authorityName').textContent = data.authorityName;
+          document.getElementById('loginSection').style.display = 'none';
+          document.getElementById('emergencySection').style.display = 'block';
+        } else {
+          alert('Invalid credentials');
+        }
+      } catch (error) {
+        alert('Login failed. Please ensure the server is running.');
+      }
+    });
+
+    document.getElementById('accessForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const userId = document.getElementById('userId').value;
+
+      try {
+        const response = await fetch('http://localhost:3000/api/emergency/access', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, authorityToken })
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          const ed = data.emergencyData;
+          document.getElementById('bloodGroup').textContent = ed.bloodGroup;
+          document.getElementById('medicalConditions').textContent = ed.medicalConditions;
+          document.getElementById('emergencyContact').textContent = ed.emergencyContact;
+          
+          const treatmentsDiv = document.getElementById('treatments');
+          if (ed.treatments && ed.treatments.length > 0) {
+            treatmentsDiv.innerHTML = ed.treatments.map(t => 
+              `<div style="margin: 8px 0; padding: 10px; background: var(--gray-50); border-radius: 6px; font-size: 14px;">
+                ${t.treatment} ${t.newConditions ? '<strong>- ' + t.newConditions + '</strong>' : ''}
+              </div>`
+            ).join('');
+          } else {
+            treatmentsDiv.innerHTML = '<span style="color: var(--gray-600); font-size: 14px;">No previous treatments recorded</span>';
+          }
+
+          document.getElementById('alertMessage').textContent = data.message;
+          document.getElementById('location').textContent = 'Location: ' + data.location;
+          document.getElementById('medicalData').classList.add('show');
+          startAccessTimer();
+        } else {
+          alert(data.message || 'Access failed');
+        }
+      } catch (error) {
+        alert('Failed to retrieve data. Please check the User ID.');
+      }
+    });
+
+    function logout() {
+      authorityToken = null;
+      clearAccessTimer();
+      document.getElementById('loginSection').style.display = 'block';
+      document.getElementById('emergencySection').style.display = 'none';
+      document.getElementById('medicalData').classList.remove('show');
+      document.getElementById('loginForm').reset();
+    }
+
+    function startAccessTimer() {
+      clearAccessTimer();
+      timeRemaining = 300;
+      document.getElementById('accessTimer').style.display = 'block';
+      updateCountdownDisplay();
+      sessionTimer = setInterval(() => {
+        timeRemaining--;
+        updateCountdownDisplay();
+        if (timeRemaining <= 0) expireSession();
+      }, 1000);
+    }
+
+    function updateCountdownDisplay() {
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      document.getElementById('countdown').textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function expireSession() {
+      clearAccessTimer();
+      const dataContent = document.getElementById('emergencyDataContent');
+      dataContent.style.filter = 'blur(10px)';
+      dataContent.style.pointerEvents = 'none';
+      const accessButton = document.querySelector('#accessForm button');
+      accessButton.disabled = true;
+      accessButton.style.opacity = '0.5';
+      accessButton.style.cursor = 'not-allowed';
+      document.getElementById('accessTimer').innerHTML = `
+        <div style="color: var(--error-text); font-weight: 600;">Session expired. Re-authentication required.</div>
+        <div style="font-size: 12px; margin-top: 4px; opacity: 0.8;">Medical data hidden for privacy protection</div>
+      `;
+      document.getElementById('accessTimer').style.background = 'var(--error-bg)';
+      document.getElementById('accessTimer').style.borderColor = 'var(--accent)';
+    }
+
+    function clearAccessTimer() {
+      if (sessionTimer) {
+        clearInterval(sessionTimer);
+        sessionTimer = null;
+      }
+      document.getElementById('accessTimer').style.display = 'none';
+      const dataContent = document.getElementById('emergencyDataContent');
+      dataContent.style.filter = 'none';
+      dataContent.style.pointerEvents = 'auto';
+      const accessButton = document.querySelector('#accessForm button');
+      accessButton.disabled = false;
+      accessButton.style.opacity = '1';
+      accessButton.style.cursor = 'pointer';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLink - Update Medical Records</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>
+      <svg class="icon-title" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      Update Medical Records
+    </h1>
+    <p class="subtitle">Post-Treatment Medical Information Update</p>
+
+    <div class="privacy-note">
+      <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+      </svg>
+      Keep your emergency medical profile up-to-date for future emergencies
+    </div>
+
+    <form id="updateForm">
+      <div class="form-group">
+        <label for="userId">Your User ID *</label>
+        <input type="text" id="userId" placeholder="e.g., LL1000" required>
+        <small>Enter the User ID you received during registration</small>
+      </div>
+
+      <div class="form-group">
+        <label for="treatment">Treatment Undergone *</label>
+        <textarea id="treatment" placeholder="Describe the treatment you received" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="newConditions">New Medical Conditions (if any)</label>
+        <textarea id="newConditions" placeholder="Any new conditions or allergies discovered"></textarea>
+      </div>
+
+      <button type="submit">Update Records</button>
+    </form>
+
+    <div id="result" class="result">
+      <div class="alert alert-success">
+        <svg class="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <strong>Medical records updated successfully!</strong><br>
+        <span style="font-size: 14px; margin-top: 8px; display: block;">Your emergency profile has been updated and will be available for future emergencies.</span>
+      </div>
+    </div>
+
+    <a href="index.html" class="nav-link">← Back to Home</a>
+  </div>
+
+  <script>
+    document.getElementById('updateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const data = {
+        userId: document.getElementById('userId').value,
+        treatment: document.getElementById('treatment').value,
+        newConditions: document.getElementById('newConditions').value
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/api/update-treatment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result_data = await response.json();
+
+        if (result_data.success) {
+          document.getElementById('result').classList.add('show');
+          document.getElementById('updateForm').reset();
+        } else {
+          alert(result_data.message || 'Update failed');
+        }
+      } catch (error) {
+        alert('Update failed. Please ensure the server is running and User ID is correct.');
+      }
+    });
+  </script>
+</body>
+</html>
